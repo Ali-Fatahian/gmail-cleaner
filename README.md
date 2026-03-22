@@ -42,8 +42,17 @@ launch_gmail_cleaner.sh        ← Linux
 
 ## Step 3 — One-time permission step
 
-**Mac:** The first time, right-click `launch_gmail_cleaner.command` → **Open** → **Open**.
-After that you can just double-click it.
+**Mac:** You need to give the file permission to run once. Here's how:
+
+1. Press **Cmd+Space**, type **Terminal**, press Enter
+2. Drag the `launch_gmail_cleaner.command` file into the Terminal window — the path will fill in automatically
+3. Before that path, type `chmod +x ` (with a space after it), so the line looks like:
+   ```
+   chmod +x /path/to/launch_gmail_cleaner.command
+   ```
+4. Press **Enter**
+
+After that, just double-click `launch_gmail_cleaner.command` to launch the app anytime.
 
 **Linux:** You need to mark the script as executable once. Open a terminal in the folder and run:
 ```

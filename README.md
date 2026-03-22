@@ -1,35 +1,57 @@
-# Gmail Cleaner — Setup Guide
+# 📧 Gmail Cleaner
 
-## What you need
+A simple desktop app to bulk-delete Gmail emails by sender, subject, or age — with a clean browser-based UI. No coding required to use it.
 
-- Mac, Windows, or Linux
-- Python 3 installed (free, one-time)
-- Your Gmail address + a Google App Password
+![Python](https://img.shields.io/badge/Python-3.8+-blue) ![Streamlit](https://img.shields.io/badge/UI-Streamlit-red) ![Platform](https://img.shields.io/badge/Platform-Mac%20%7C%20Windows%20%7C%20Linux-lightgrey)
 
 ---
 
-## Step 1 — Install Python (one-time only)
+## What it does
 
-**Mac:** Open Terminal and run `python3 --version`. If you see a version number, you're good.
-Otherwise download from [python.org/downloads](https://www.python.org/downloads/).
+- Connects to your Gmail via IMAP (no third-party access, no OAuth dance)
+- Searches across any folder — Inbox, Spam, Promotions, custom labels
+- Filters by sender address, subject keyword, and/or email age
+- Preview results before deleting anything (dry run mode on by default)
+- Move to Trash, or permanently delete (purges Trash too)
+- Cancel mid-deletion if needed
+
+---
+
+## Requirements
+
+- Python 3.8 or later
+- A Gmail account with **2-Step Verification** enabled
+- A **Google App Password** (your regular password won't work — see below)
+
+---
+
+## Installation
+
+### 1. Install Python
+
+**Mac:** Open Terminal (Cmd+Space → type Terminal) and run:
+```bash
+python3 --version
+```
+If you see a version number, you already have it. Otherwise download it from [python.org/downloads](https://www.python.org/downloads/).
 
 **Windows:** Download from [python.org/downloads](https://www.python.org/downloads/).
-⚠️ During installation, check **"Add Python to PATH"** — this is important.
+> ⚠️ During installation, check **"Add Python to PATH"** before clicking Install. This is required.
 
 **Linux (Ubuntu/Debian):**
-```
+```bash
 sudo apt install python3 python3-venv
 ```
 **Linux (Fedora):**
-```
+```bash
 sudo dnf install python3
 ```
 
 ---
 
-## Step 2 — Put the files in one folder
+### 2. Download the files
 
-Make sure these files are all in the same folder (e.g. your Desktop):
+Put all of these in the same folder (e.g. your Desktop):
 
 ```
 gmail_cleaner_ui.py
@@ -40,64 +62,80 @@ launch_gmail_cleaner.sh        ← Linux
 
 ---
 
-## Step 3 — One-time permission step
+### 3. One-time setup
 
-**Mac:** You need to give the file permission to run once. Here's how:
+**Mac — give the launcher permission to run:**
 
 1. Press **Cmd+Space**, type **Terminal**, press Enter
-2. Drag the `launch_gmail_cleaner.command` file into the Terminal window — the path will fill in automatically
-3. Before that path, type `chmod +x ` (with a space after it), so the line looks like:
+2. Drag `launch_gmail_cleaner.command` into the Terminal window — the path fills in automatically
+3. Type `chmod +x ` (with a space) before the path, so it looks like:
    ```
    chmod +x /path/to/launch_gmail_cleaner.command
    ```
 4. Press **Enter**
 
-After that, just double-click `launch_gmail_cleaner.command` to launch the app anytime.
+**Windows — allow the launcher to run:**
 
-**Linux:** You need to mark the script as executable once. Open a terminal in the folder and run:
-```
+1. Double-click `launch_gmail_cleaner.bat`
+2. If a blue "Windows protected your PC" popup appears, click **More info**, then **Run anyway**
+3. That's it — Windows only asks this once
+
+**Linux — give the launcher permission to run:**
+```bash
 chmod +x launch_gmail_cleaner.sh
 ```
-After that, double-click it and choose **Run as Program** (or similar, depending on your desktop).
-
-**Windows:** No extra steps needed.
+Then double-click it and choose **Run as Program**.
 
 ---
 
-## Step 4 — Launch the app
+### 4. Launch the app
 
-| Platform | What to double-click |
-|----------|----------------------|
+| Platform | Double-click this file |
+|----------|------------------------|
 | Mac      | `launch_gmail_cleaner.command` |
 | Windows  | `launch_gmail_cleaner.bat` |
 | Linux    | `launch_gmail_cleaner.sh` |
 
-A terminal window opens briefly, then your browser opens with the app.
-The **first launch takes ~1 minute** to install dependencies — after that it's instant.
+A terminal window will open, install dependencies automatically, then open the app in your browser. The **first launch takes about a minute** — after that it starts instantly.
 
 **To close the app:** Close the browser tab, then close the terminal window.
 
 ---
 
-## Optional: pre-fill your credentials with a .env file
+## Optional: pre-fill your credentials
 
-Create a file called `.env` in the same folder:
+Create a `.env` file in the same folder to avoid typing your details every time:
 
-```
+```env
 GMAIL_ADDRESS=you@gmail.com
 GMAIL_APP_PASSWORD=xxxx xxxx xxxx xxxx
-SENDERS_TO_DELETE=noreply@newsletters.com,news@somesite.com
 ```
 
-The app will automatically fill in your details on startup.
+The app will automatically fill in your email, and password on startup.
 
 ---
 
 ## How to get a Google App Password
 
-1. Enable **2-Step Verification**: [myaccount.google.com/security](https://myaccount.google.com/security)
-2. Go to [myaccount.google.com/apppasswords](https://myaccount.google.com/apppasswords)
-3. Give it a name (e.g. "Gmail Cleaner") and click **Create**
-4. Copy the 16-character password into the app (or your `.env` file)
+Gmail requires an App Password instead of your regular password for IMAP access.
 
-Your regular Gmail password won't work here — App Passwords are required.
+1. Make sure **2-Step Verification** is enabled on your account:
+   [myaccount.google.com/security](https://myaccount.google.com/security)
+
+2. Go to [myaccount.google.com/apppasswords](https://myaccount.google.com/apppasswords)
+
+3. Give it a name like "Gmail Cleaner" and click **Create**
+
+4. Copy the 16-character password — paste it into the app or your `.env` file
+
+---
+
+## Privacy
+
+Your credentials are used only to connect to Gmail via IMAP and are never stored or sent anywhere. The app runs entirely on your own computer.
+
+---
+
+## License
+
+MIT

@@ -1,6 +1,8 @@
 # 📧 Gmail Cleaner
 
-A simple desktop app to bulk-delete Gmail emails by sender, subject, or age — with a clean browser-based UI. No coding required to use it.
+I built this for myself because I was tired of manually deleting hundreds of emails one by one. It does the job well enough that I figured I'd clean it up and share it. If your inbox looks anything like mine did, hopefully it helps.
+
+It's a simple desktop app to bulk-delete Gmail emails by sender, subject, or age — with a clean browser-based UI. No coding required to use it.
 
 ![Python](https://img.shields.io/badge/Python-3.8+-blue) ![Streamlit](https://img.shields.io/badge/UI-Streamlit-red) ![Platform](https://img.shields.io/badge/Platform-Mac%20%7C%20Windows%20%7C%20Linux-lightgrey)
 
@@ -109,9 +111,10 @@ Create a `.env` file in the same folder to avoid typing your details every time:
 ```env
 GMAIL_ADDRESS=you@gmail.com
 GMAIL_APP_PASSWORD=xxxx xxxx xxxx xxxx
+SENDERS_TO_DELETE=noreply@newsletters.com,news@somesite.com
 ```
 
-The app will automatically fill in your email, and password on startup.
+The app will automatically fill in your email, password, and sender list on startup.
 
 ---
 
